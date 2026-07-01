@@ -1,7 +1,8 @@
 import datetime
 from typing import Optional
 from sqlalchemy import String, Text, DateTime, Boolean, ForeignKey, UniqueConstraint
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.infrastructure.database.session import Base
 
 class User(Base):
     __tablename__ = "user"

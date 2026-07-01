@@ -1,8 +1,8 @@
-from typing import List, TYPE_CHECKING
+from typing import List, TYPE_CHECKING, Optional
 import datetime
 import uuid
 
-from sqlalchemy import String, Text, ForeignKey, DateTime, func, Boolean
+from sqlalchemy import String, Text, ForeignKey, DateTime, func, Boolean, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.database.session import Base
