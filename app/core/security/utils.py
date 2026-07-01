@@ -16,11 +16,11 @@ class ArgonPasswordHasher(PasswordService):
         return self.pwd_context.hash(password)
 
 class JWTTokenService(TokenService):
-    def create_access_token(self, user_id: uuid.UUID) -> str:
+    def create_access_token(self, user_id: int) -> str:
         expires_delta = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
         return self._create_token(user_id, expires_delta, "access")
 
-    def create_refresh_token(self, user_id: uuid.UUID) -> str:
+    def create_refresh_token(self, user_id: int) -> str:
         expires_delta = timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
         return self._create_token(user_id, expires_delta, "refresh")
 
@@ -35,7 +35,7 @@ class JWTTokenService(TokenService):
         except jwt.PyJWTError:
             return None
 
-    def _create_token(self, user_id: uuid.UUID, expires_delta: timedelta, token_type: str) -> str:
+    def _create_token(self, user_id: int, expires_delta: timedelta, token_type: str) -> str:
         expire = datetime.now(timezone.utc) + expires_delta
         to_encode = {
             "exp": expire,
