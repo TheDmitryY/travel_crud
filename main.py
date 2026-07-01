@@ -7,11 +7,24 @@ from app.core.configs.settings import settings
 from app.domain.entities.response import APIResponse
 from app.api.v1 import router as v1_router
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from app.infrastructure.database.session import Base, engine
+    from app.infrastructure.database.models.users import User
+    from app.infrastructure.database.models.project import Project
+    from app.infrastructure.database.models.place import Place
+    
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+
 app = FastAPI(
     title=settings.APP_NAME,
     description="TravelAPI",
     version="0.0.1",
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json"
 )
 
 app.add_middleware(
@@ -27,16 +40,6 @@ app.add_middleware(RequestIdMiddleware)
 
 app.include_router(v1_router, prefix="/api/v1")
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    from app.infrastructure.database.session import Base, engine
-    from app.infrastructure.database.models.users import User
-    from app.infrastructure.database.models.project import Project
-    from app.infrastructure.database.models.place import Place
-    
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    yield
 
 @app.get("/api/v1/health")
 async def health_check(request: Request):
