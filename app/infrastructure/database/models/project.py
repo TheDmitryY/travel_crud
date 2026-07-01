@@ -7,9 +7,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.database.session import Base
 
-
-
-
 class Project(Base):
     __tablename__ = "project"
 
