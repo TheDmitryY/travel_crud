@@ -12,11 +12,11 @@ class PasswordService(ABC):
 
 class TokenService(ABC):
     @abstractmethod
-    def create_access_token(self, user_id: uuid.UUID) -> str:
+    def create_access_token(self, user_id: int) -> str:
         pass
 
     @abstractmethod
-    def create_refresh_token(self, user_id: uuid.UUID) -> str:
+    def create_refresh_token(self, user_id: int) -> str:
         pass 
     
     @abstractmethod
